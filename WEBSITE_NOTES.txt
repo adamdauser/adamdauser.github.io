@@ -37,6 +37,10 @@ Use the existing colour palette:
 Use Georgia or a similar serif font for body text and headings. Use a small
 monospace style for dates, contact labels, and navigation pills.
 
+The favicon should remain a plain muted-pink rounded square. Keep the SVG,
+PNG fallbacks, and root favicon.ico in sync so browsers and Google Search show
+the same icon.
+
 Keep layout narrow and readable. The website uses a simple left rule and
 spacious sections rather than cards, hero blocks, or decorative elements.
 
