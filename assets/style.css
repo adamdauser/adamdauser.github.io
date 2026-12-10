@@ -7,6 +7,10 @@
   --link-bg: #f2dce2;
   --visited: #8d6973;
   --code-bg: #f3eee9;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --section-gap: clamp(2rem, 5vw, 2.8rem);
+  --label-width: 4.5rem;
+  --label-gap: 1rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -46,42 +50,39 @@ body {
 .site {
   max-width: 780px;
   margin: 0 auto;
-  padding: 56px 24px 72px;
+  padding: clamp(2rem, 6vw, 3.125rem) clamp(1rem, 4vw, 1.5rem) clamp(3rem, 8vw, 4rem);
 }
 
 main {
   border-left: 1px solid var(--line);
-  padding-left: 2rem;
+  padding-left: clamp(1.1rem, 4vw, 2rem);
+  overflow-wrap: anywhere;
 }
 
-header {
-  margin-bottom: 2.2rem;
+main > * + * {
+  margin-block-start: var(--section-gap);
 }
 
-h1, h2, h3, p, ul, ol, table {
-  margin-top: 0;
+main > section {
+  border-top: 1px solid var(--line);
+  padding-top: 1.15rem;
+}
+
+h1, h2, p, ul, ol, table {
+  margin: 0;
 }
 
 h1 {
-  font-family: Georgia, serif;
   font-size: 1.55rem;
   font-weight: normal;
   line-height: 1.2;
-  letter-spacing: 0;
-  margin-bottom: 0.45rem;
 }
 
 h2 {
-  font-family: Georgia, serif;
   font-size: 1.15rem;
   font-weight: normal;
   line-height: 1.3;
-  letter-spacing: 0;
-  text-transform: none;
-  margin-top: 2.5rem;
-  margin-bottom: 0.8rem;
-  border-top: 1px solid var(--line);
-  padding-top: 1.1rem;
+  margin-bottom: clamp(0.85rem, 2vw, 1.15rem);
 }
 
 h3 {
@@ -99,18 +100,21 @@ h3 {
   color: var(--muted);
 }
 
+header .subtitle {
+  margin-top: 0.45rem;
+}
+
 nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-top: 1.3rem;
+  margin-top: 1.1rem;
+  font-family: var(--mono);
   font-size: 0.82rem;
 }
 
 a {
   color: var(--link);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.9em;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
@@ -129,6 +133,7 @@ a:hover {
   padding: 0.15rem 0.55rem;
   text-decoration: none;
   color: var(--link);
+  white-space: nowrap;
 }
 
 .pill:hover {
@@ -140,46 +145,49 @@ ul.clean {
   padding-left: 0;
 }
 
-ul.clean li {
-  margin-bottom: 1rem;
+ul.clean li + li {
+  margin-top: 1rem;
 }
 
 .contact-list {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.8rem;
   margin: 0;
 }
 
-.contact-list div {
+.entry, .contact-list > div {
   display: grid;
-  grid-template-columns: 4.5rem 1fr;
-  gap: 1rem;
+  grid-template-columns: var(--label-width) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--label-gap);
+  line-height: 1.55;
 }
 
-.contact-list dt {
-  color: var(--muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+.year, .contact-list dt {
+  font-family: var(--mono);
   font-size: 0.82rem;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .contact-list dd {
   margin: 0;
 }
 
-.entry {
-  display: grid;
-  grid-template-columns: 4.5rem 1fr;
-  gap: 1rem;
-  margin-bottom: 1.15rem;
+.entry + .entry {
+  margin-top: 1.15rem;
 }
 
-.year {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.82rem;
-  color: var(--muted);
+.entry .meta {
+  font-size: 0.94em;
+}
+
+.entry p {
+  margin: 0.85em 0;
 }
 
 .links {
+  font-family: var(--mono);
   font-size: 0.82rem;
 }
 
@@ -202,31 +210,29 @@ img {
 }
 
 footer {
-  margin-top: 3rem;
   font-size: 0.85rem;
 }
 
-@media (max-width: 620px) {
+@media screen and (max-width: 620px) {
   html {
     font-size: 16px;
   }
+}
 
-  .site {
-    padding: 32px 18px 48px;
+@media screen and (max-width: 480px) {
+  .entry, .contact-list > div {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.2rem;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  nav {
+    column-gap: 0.35rem;
   }
 
-  main {
-    padding-left: 1.1rem;
-  }
-
-  .entry {
-    grid-template-columns: 1fr;
-    gap: 0.1rem;
-  }
-
-  .contact-list div {
-    grid-template-columns: 1fr;
-    gap: 0.1rem;
+  .pill {
+    padding-inline: 0.35rem;
   }
 }
 
@@ -238,6 +244,7 @@ footer {
     --line: #bbbbbb;
     --link: #000000;
     --visited: #000000;
+    --section-gap: 1.5rem;
   }
 
   body {
@@ -260,9 +267,17 @@ footer {
     display: none;
   }
 
-  a::after {
+  a[href^="https://"]::after {
     content: " (" attr(href) ")";
     font-size: 0.85em;
+  }
+
+  .cv a::after {
+    content: none;
+  }
+
+  .cv .entry, .contact-list > div {
+    break-inside: avoid;
   }
 
   h2 {
